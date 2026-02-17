@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Media Monitor</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>AWS Media Monitor</h1>
+        <p class="subtitle">Real-time monitoring for MediaLive, MediaPackage, and Slates</p>
+    </header>
+
+    <main class="app-container">
+        <!-- MediaLive Panel -->
+        <section class="panel" id="medialive-panel">
+            <div class="panel-header">
+                <h2>
+                    <span class="icon">📹</span>
+                    MediaLive
+                </h2>
+                <div class="panel-controls">
+                    <span class="status-indicator" id="medialive-status"></span>
+                    <button class="btn-refresh" id="medialive-refresh" aria-label="Refresh MediaLive">
+                        ↻
+                    </button>
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="loading" id="medialive-loading">
+                    <div class="spinner"></div>
+                    <p>Loading MediaLive data...</p>
+                </div>
+                <div class="error hidden" id="medialive-error">
+                    <p class="error-message"></p>
+                </div>
+                <div class="content hidden" id="medialive-content">
+                    <!-- MediaLive content will be populated here -->
+                </div>
+            </div>
+            <div class="panel-footer">
+                <span class="last-update" id="medialive-timestamp">Never updated</span>
+            </div>
+        </section>
+
+        <!-- MediaPackage Panel -->
+        <section class="panel" id="mediapackage-panel">
+            <div class="panel-header">
+                <h2>
+                    <span class="icon">📦</span>
+                    MediaPackage
+                </h2>
+                <div class="panel-controls">
+                    <span class="status-indicator" id="mediapackage-status"></span>
+                    <button class="btn-refresh" id="mediapackage-refresh" aria-label="Refresh MediaPackage">
+                        ↻
+                    </button>
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="loading" id="mediapackage-loading">
+                    <div class="spinner"></div>
+                    <p>Loading MediaPackage data...</p>
+                </div>
+                <div class="error hidden" id="mediapackage-error">
+                    <p class="error-message"></p>
+                </div>
+                <div class="content hidden" id="mediapackage-content">
+                    <!-- MediaPackage content will be populated here -->
+                </div>
+            </div>
+            <div class="panel-footer">
+                <span class="last-update" id="mediapackage-timestamp">Never updated</span>
+            </div>
+        </section>
+
+        <!-- Slates Panel -->
+        <section class="panel" id="slates-panel">
+            <div class="panel-header">
+                <h2>
+                    <span class="icon">🎬</span>
+                    Slates
+                </h2>
+                <div class="panel-controls">
+                    <span class="status-indicator" id="slates-status"></span>
+                    <button class="btn-refresh" id="slates-refresh" aria-label="Refresh Slates">
+                        ↻
+                    </button>
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="loading" id="slates-loading">
+                    <div class="spinner"></div>
+                    <p>Loading Slates data...</p>
+                </div>
+                <div class="error hidden" id="slates-error">
+                    <p class="error-message"></p>
+                </div>
+                <div class="content hidden" id="slates-content">
+                    <!-- Slates content will be populated here -->
+                </div>
+            </div>
+            <div class="panel-footer">
+                <span class="last-update" id="slates-timestamp">Never updated</span>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 AWS Media Monitor | Framework v1.0</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/medialive.js"></script>
+    <script src="js/mediapackage.js"></script>
+    <script src="js/slates.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
