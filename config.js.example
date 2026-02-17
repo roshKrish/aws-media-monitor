@@ -1,0 +1,80 @@
+/**
+ * AWS Media Monitor - Configuration File (Example)
+ * 
+ * Copy this file to config.js and update with your actual settings.
+ * DO NOT commit config.js to version control - it should contain sensitive credentials.
+ * 
+ * This file is provided as a template only.
+ */
+
+const config = {
+    // AWS Configuration
+    aws: {
+        // AWS Region where your MediaLive and MediaPackage resources are located
+        region: 'us-east-1',
+        
+        // AWS Credentials
+        // Option 1: Use AWS SDK default credential provider chain (recommended for production)
+        // Option 2: Provide credentials explicitly (NOT recommended for production)
+        credentials: {
+            // accessKeyId: 'YOUR_ACCESS_KEY_ID',
+            // secretAccessKey: 'YOUR_SECRET_ACCESS_KEY',
+            // sessionToken: 'YOUR_SESSION_TOKEN' // Optional, for temporary credentials
+        }
+    },
+    
+    // Application Settings
+    app: {
+        // Auto-refresh interval in milliseconds (30000 = 30 seconds)
+        refreshInterval: 30000,
+        
+        // Enable automatic refresh
+        autoRefresh: false,
+        
+        // Debug mode - enables verbose logging
+        debug: false
+    },
+    
+    // MediaLive Settings
+    mediaLive: {
+        // Enable MediaLive monitoring
+        enabled: true,
+        
+        // Filter channels by tag (optional)
+        // tags: {
+        //     Environment: 'Production'
+        // },
+        
+        // Maximum number of channels to display
+        maxChannels: 50
+    },
+    
+    // MediaPackage Settings
+    mediaPackage: {
+        // Enable MediaPackage monitoring
+        enabled: true,
+        
+        // Maximum number of channels to display
+        maxChannels: 50,
+        
+        // Show endpoint URLs
+        showEndpointUrls: true
+    },
+    
+    // Slates Settings
+    slates: {
+        // Enable Slates management
+        enabled: true,
+        
+        // S3 bucket for slate images
+        // s3Bucket: 'your-slates-bucket',
+        
+        // S3 prefix for slate images
+        // s3Prefix: 'slates/'
+    }
+};
+
+// Export configuration
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = config;
+}
